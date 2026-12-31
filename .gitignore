@@ -12,6 +12,7 @@ docs/writing/private
 node_modules/
 package-lock.json
 !mcp/package-lock.json
+!web/package-lock.json
 
 # Build scripts
 scripts/build_with_uv.sh
