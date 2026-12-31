@@ -10,4 +10,4 @@
 - New authors: pass a GitHub username in `authors`. MCP fills `docs/writing/.authors.yml` from the public profile (name, avatar, url). Manual entries still work.
 - Local preview: `uv run mkdocs serve`. Local build: `uv run mkdocs build`.
 - Remote MCP (Cloudflare Worker) lives in `mcp/`. Public search/get_details; writes open draft PRs.
-- The new homepage (Next.js, contact form) lives in `web/`. Form setup: `web/supabase/README.md`.
+- The new homepage (Next.js, contact form) lives in `web/`. The form emails through Resend; variables are in `web/.env.example`.

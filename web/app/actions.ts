@@ -1,6 +1,6 @@
 "use server";
 
-import { getSupabase } from "@/lib/supabase";
+import { Resend } from "resend";
 
 export type SendState = { status: "idle" | "sent" | "invalid" | "failed" };
 
@@ -28,14 +28,23 @@ export async function sendMessage(_previous: SendState, form: FormData): Promise
     note.length <= 5000;
   if (!valid) return { status: "invalid" };
 
-  try {
-    const { error } = await getSupabase()
-      .from("contact_messages")
-      .insert({ reason, name, email, note });
-    if (error) throw error;
-    return { status: "sent" };
-  } catch (error) {
-    console.error("Could not save contact message", error);
+  const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_TO || !CONTACT_FROM) {
+    console.error("RESEND_API_KEY, CONTACT_TO and CONTACT_FROM must be set");
     return { status: "failed" };
   }
+
+  const sender = name.replace(/\s+/g, " ");
+  const { error } = await new Resend(RESEND_API_KEY).emails.send({
+    from: CONTACT_FROM,
+    to: CONTACT_TO,
+    replyTo: email,
+    subject: reason === "project" ? `Community project from ${sender}` : `${sender} says hi`,
+    text: `${note}\n\n${sender}\n${email}`,
+  });
+  if (error) {
+    console.error("Could not send contact email", error);
+    return { status: "failed" };
+  }
+  return { status: "sent" };
 }
