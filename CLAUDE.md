@@ -1,15 +1,12 @@
 # CLAUDE.md
 
-Personal blog built with MkDocs Material. Content is Markdown in `docs/`.
+Nam's personal site, https://namdinh.xyz. It is a Next.js app in `web/`.
 
 ```bash
-uv sync
-uv run mkdocs serve
-uv run mkdocs build
+cd web
+npm ci
+npm run dev
+npm run build
 ```
 
-- Posts: `docs/writing/posts/`
-- Authors: `docs/writing/.authors.yml` (MCP can fill this from a GitHub username)
-- Config: `mkdocs.yml`
-- Theme overrides: `overrides/`
-- Frontmatter and excerpt rules: [AGENTS.md](./AGENTS.md)
+Everything else is in [AGENTS.md](./AGENTS.md).
